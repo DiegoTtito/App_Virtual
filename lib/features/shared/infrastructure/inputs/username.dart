@@ -1,0 +1,32 @@
+import 'package:formz/formz.dart';
+
+// Define input validation errors
+enum UsernameError { empty, invalid }
+
+// Extend FormzInput and provide the input type and error type.
+class Username extends FormzInput<String, UsernameError> {
+  // Call super.pure to represent an unmodified form input.
+  const Username.pure() : super.pure('');
+
+  // Call super.dirty to represent a modified form input.
+  const Username.dirty(String value) : super.dirty(value);
+
+  String? get errorMessage {
+    if (isValid || isPure) return null;
+
+    if (error == UsernameError.empty) return 'El campo es requerido';
+    if (error == UsernameError.invalid) return 'El nombre no es válido';
+
+    return null;
+  }
+
+  // Override validator to handle validating a given input value.
+  @override
+  UsernameError? validator(String value) {
+    if (value.isEmpty || value.trim().isEmpty) return UsernameError.empty;
+    if (value.length < 2) {
+      return UsernameError.invalid; // Validar según tus criterios
+    }
+    return null;
+  }
+}

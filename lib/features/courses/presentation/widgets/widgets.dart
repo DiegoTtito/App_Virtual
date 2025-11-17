@@ -1,0 +1,13 @@
+export 'aprendizaje_view_widget.dart';
+export 'course_card_widget.dart';
+export 'descripcion/custom_expandable_card_widget.dart';
+export 'descripcion/custom_expandable_module_widget.dart';
+export 'descripcion/temary_box_widget.dart';
+export 'descripcion/descripcion_widget.dart';
+export 'exams/exams_view_widget.dart';
+export 'exams/course_detail_exam_widget.dart';
+export 'recursos/recursos_widget.dart';
+export 'marketplace_view_widget.dart';
+export 'market_course_card_widget.dart';
+export 'exams/exam_list_widget.dart';
+export 'certification_view_widget.dart';

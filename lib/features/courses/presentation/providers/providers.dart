@@ -1,0 +1,14 @@
+export 'course_purchased_provider.dart';
+export 'course_details_provider.dart';
+export 'course_temary_provider.dart';
+export 'course_certificate_provider.dart';
+export 'course_search_provider.dart';
+export 'course_date_provider.dart';
+export 'exams/course_exams_provider.dart';
+export 'dinamica/course_dinamica_provider.dart';
+export 'course_last_provider.dart';
+export 'course_id_selected_provider.dart';
+export 'course_released_provider.dart';
+export 'course_related_provider.dart';
+export 'search_course_provider.dart';
+export 'lessons/lesson_provider.dart';
