@@ -16,6 +16,7 @@ class MarketplaceCourseDetailView extends ConsumerStatefulWidget {
   const MarketplaceCourseDetailView({Key? key, required this.course})
     : super(key: key);
   final dynamic course;
+
   @override
   MarketplaceCourseDetailViewState createState() =>
       MarketplaceCourseDetailViewState();
@@ -25,19 +26,42 @@ class MarketplaceCourseDetailViewState
     extends ConsumerState<MarketplaceCourseDetailView>
     with SingleTickerProviderStateMixin {
   @override
+  void initState() {
+    super.initState();
+    final courseId = widget.course!.id.toString();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(courseDetailsProvider.notifier).getDetailsCourses(courseId);
+      ref.read(courseTemaryProvider.notifier).getTemary(courseId);
+    });
+  }
+
+  @override
+  void dispose() {
+    ref.read(courseDetailsProvider.notifier).cleanState();
+    ref.read(courseTemaryProvider.notifier).cleanStateTemary();
+
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final coursedetails = ref.watch(courseDetailsProvider);
-    final coursePrice = coursedetails.course!.priceWithDiscount;
-    final isFreeCourse = coursePrice == 0.0;
-    final temary = ref.watch(courseTemaryProvider);
     final user = ref.watch(authProvider).user;
+    final temary = ref.watch(courseTemaryProvider);
+
     if (coursedetails.isLoadingCoursesDetails) {
       return const Center(child: CircularProgressIndicator());
     }
     if (coursedetails.course == null) {
       return const Center(child: Text('No se encontró el curso'));
     }
+    if (temary.isLoadingTemary) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    final coursePrice = coursedetails.course!.priceWithDiscount;
+    final isFreeCourse = coursePrice == 0.0;
     final courseId = coursedetails.course!.id;
     final userId = user?.id;
 
@@ -224,7 +248,9 @@ class MarketplaceCourseDetailViewState
               radio: 10,
               text: isFreeCourse ? 'Inscribirme gratis' : 'Comprar Ahora',
               buttonColor:
-                  isFreeCourse ? Colors.green : ColorsCustom.colorPromolider,
+                  isFreeCourse
+                      ? ColorsCustom.colorPromolider
+                      : ColorsCustom.colorPromolider,
               onPressed: () {
                 final currentCourseDetails = ref.read(courseDetailsProvider);
                 final currentUser = ref.read(authProvider).user;
@@ -243,17 +269,16 @@ class MarketplaceCourseDetailViewState
 
                 // 2. DEFINIR IDS NO NULOS DENTRO DEL CLOSURE
                 final finalCourseId = currentCourseDetails.course!.id;
-                final finalUserId = currentUser!.id;
+                final finalUserId = currentUser.id;
 
                 if (isFreeCourse) {
                   ref
                       .read(courseOpenPayProvider.notifier)
                       .enrollFreeCourse(
-                        courseId:
-                            finalCourseId
-                                .toString(), // Asegúrate de que los IDs son Strings si es necesario.
+                        courseId: finalCourseId.toString(),
                         userId: finalUserId.toString(),
                       );
+
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('¡Inscripción gratuita exitosa!'),

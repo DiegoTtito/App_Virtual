@@ -6,14 +6,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final courseTemaryProvider =
     StateNotifierProvider<CourseTemaryNotifier, CourseTemaryState>((ref) {
-  final coursesRepository = CoursesRepositoryImpl();
-  final keyValueStorageService = KeyValueStorageServiceImpl();
+      final coursesRepository = CoursesRepositoryImpl();
+      final keyValueStorageService = KeyValueStorageServiceImpl();
 
-  return CourseTemaryNotifier(
-    coursesRepository: coursesRepository,
-    keyValueStorageService: keyValueStorageService,
-  );
-});
+      return CourseTemaryNotifier(
+        coursesRepository: coursesRepository,
+        keyValueStorageService: keyValueStorageService,
+      );
+    });
 
 class CourseTemaryNotifier extends StateNotifier<CourseTemaryState> {
   final CoursesRepository coursesRepository;
@@ -23,6 +23,18 @@ class CourseTemaryNotifier extends StateNotifier<CourseTemaryState> {
     required this.coursesRepository,
     required this.keyValueStorageService,
   }) : super(CourseTemaryState());
+
+  Future<void> cleanStateTemary() async {
+    try {
+      state = CourseTemaryState(
+        temary: null,
+        isLoadingTemary: false,
+        errorMessage: "",
+      );
+    } catch (e) {
+      throw Exception();
+    }
+  }
 
   Future<void> getTemary(String idCourse) async {
     try {
@@ -74,10 +86,9 @@ class CourseTemaryState {
     TemaryEntity? temary,
     bool? isLoadingTemary,
     String? errorMessage,
-  }) =>
-      CourseTemaryState(
-        temary: temary ?? this.temary,
-        isLoadingTemary: isLoadingTemary ?? this.isLoadingTemary,
-        errorMessage: errorMessage ?? this.errorMessage,
-      );
+  }) => CourseTemaryState(
+    temary: temary ?? this.temary,
+    isLoadingTemary: isLoadingTemary ?? this.isLoadingTemary,
+    errorMessage: errorMessage ?? this.errorMessage,
+  );
 }

@@ -7,8 +7,8 @@ import 'package:app_vcr/features/courses/domain/domain.dart';
 import 'package:app_vcr/features/courses/presentation/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 
-typedef SearchCourseCallback = Future<List<CourseRelatedEntity>> Function(
-    String query);
+typedef SearchCourseCallback =
+    Future<List<CourseRelatedEntity>> Function(String query);
 
 class SearchCoursesDelegate extends SearchDelegate<CourseRelatedEntity?> {
   final SearchCourseCallback searchCourse;
@@ -59,17 +59,16 @@ class SearchCoursesDelegate extends SearchDelegate<CourseRelatedEntity?> {
           itemCount: courses.length,
           itemBuilder: (context, index) {
             final course = courses[index];
-            return InkWell(
-                onTap: () {
+            return Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: MarketCourseCardWidget(
+                course: course,
+                onCourseTap: () {
                   clearStreams();
                   close(context, course);
                 },
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: MarketCourseCardWidget(
-                    course: course,
-                  ),
-                ));
+              ),
+            );
           },
         );
       },
@@ -79,12 +78,14 @@ class SearchCoursesDelegate extends SearchDelegate<CourseRelatedEntity?> {
   @override
   ThemeData appBarTheme(BuildContext context) {
     return ThemeData(
-        appBarTheme: const AppBarTheme(
-          elevation: 0,
-          color: ColorsCustom.darkColor2,
-        ),
-        inputDecorationTheme:
-            const InputDecorationTheme(border: InputBorder.none));
+      appBarTheme: const AppBarTheme(
+        elevation: 0,
+        color: ColorsCustom.darkColor2,
+      ),
+      inputDecorationTheme: const InputDecorationTheme(
+        border: InputBorder.none,
+      ),
+    );
   }
 
   @override
